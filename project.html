@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 1rem 0;
+            display: block;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover {
+            color: #ff9900;
+            border-bottom-color: #ff9900;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #f0f0f0;
+            padding: 3rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: #555;
+            font-weight: 300;
+        }
+
+        .hero-phone {
+            text-align: right;
+        }
+
+        .hero-phone h2 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-phone p {
+            font-size: 1.3rem;
+            color: #ff9900;
+            font-weight: bold;
+        }
+
+        /* Image Section */
+        .image-section {
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .image-section img {
+            width: 50%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 3px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tagline Section */
+        .tagline {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: white;
+        }
+
+        .tagline h2 {
+            font-size: 2rem;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .tagline p {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .tagline-highlight {
+            font-size: 1.5rem;
+            color: #ff9900;
+            font-weight: bold;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff9900 0%, #ff7700 100%);
+            color: white;
+            padding: 1rem 3rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 2rem 0;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 153, 0, 0.4);
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: white;
+        }
+
+        .newsletter h3 {
+            font-size: 1.3rem;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter form {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .newsletter input[type="text"] {
+            padding: 0.6rem 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .newsletter input[type="text"]:focus {
+            outline: none;
+            border-color: #ff9900;
+        }
+
+        .newsletter input[type="submit"] {
+            padding: 0.8rem 2rem;
+            background: #ff9900;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter input[type="submit"]:hover {
+            background: #ff7700;
+            transform: translateY(-2px);
+        }
+
+        /* Three Column Section */
+        .three-columns {
+            padding: 3rem 2rem;
+            background: white;
+        }
+
+        .columns-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .column {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .column:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .column h3 {
+            font-size: 1.3rem;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #ff9900;
+            padding-bottom: 0.5rem;
+        }
+
+        .column p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .column ul {
+            list-style-position: inside;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .column li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        footer a {
+            color: #ff9900;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #ff7700;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            nav a {
+                padding: 1rem;
+                text-align: center;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-phone {
+                text-align: center;
+            }
+
+            .tagline h2 {
+                font-size: 1.5rem;
+            }
+
+            .columns-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#clients">Clients</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>My Business</h1>
+                <p>Website</p>
+            </div>
+            <div class="hero-phone">
+                <h2>Call us today!</h2>
+                <p>1-800-000-0000</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Section -->
+    <section class="image-section">
+        <img src="business.jpg" alt="Business" />
+    </section>
+    <!-- Tagline Section -->
+    <section class="tagline">
+        <h2>This is my company website.</h2>
+        <p class="tagline-highlight">Dream.Plan.Create</p>
+        <a href="#contact" class="cta-button">Contact us Today!</a>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <h3>Register to our Newsletter</h3>
+        <form name="contact" method="post" action="send.php">
+            <input type="text" name="email" placeholder="Enter your email" required />
+            <input type="submit" name="button" value="Submit" />
+        </form>
+    </section>
+
+    <!-- Three Column Section -->
+    <section class="three-columns">
+        <div class="columns-container">
+            <div class="column">
+                <h3>About Us</h3>
+                <p>I'm a paragraph. Click here to add your own text and edit me. It's easy. Just click "Edit text" or
+                    double click me to start adding your own content and make changes to the font. Feel free to drag or
+                    drop me anywhere you like on your page. I'm a great place for you to write more. Tell a story and
+                    let your users get to know you.</p>
+            </div>
+
+            <div class="column">
+                <h3>Our Vision</h3>
+                <p>I'm a paragraph. Click here to add your own text and edit me. It's easy. Just click "Edit text" or
+                    double click me to start adding your own content and make changes to the font. I'm a great place for
+                    you to write more. Tell a story and let your users know a little more about you.</p>
+            </div>
+
+            <div class="column">
+                <h3>Service</h3>
+                <ul>
+                    <li>Strategy & Organisation</li>
+                    <li>Corporate Development</li>
+                    <li>Globalization</li>
+                    <li>Operations Management</li>
+                    <li>Corporate Finance</li>
+                    <li>IT Management</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Home • About • Services • Clients • Contact</strong></p>
+        <p>&copy; 2015 by My Business Website. All Rights Reserved.</p>
+    </footer>
+</body>
+
+</html>
